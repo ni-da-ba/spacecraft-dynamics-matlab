@@ -1,0 +1,7 @@
+*.asv
+*.mat
+*.mp4
+*.fig
+octave-workspace
+simulation_results_table.png
+results/
