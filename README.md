@@ -1,5 +1,7 @@
 # Spacecraft Dynamics in MATLAB
 
+[![MATLAB and Octave validation](https://github.com/ni-da-ba/spacecraft-dynamics-matlab/actions/workflows/ci.yml/badge.svg)](https://github.com/ni-da-ba/spacecraft-dynamics-matlab/actions/workflows/ci.yml)
+
 Two compact astrodynamics tools reconstructed from Nicholas Babineaux's 2025
 ASE 366K coursework and hardened as a reproducible engineering portfolio
 project:
@@ -14,6 +16,17 @@ project:
 This repository is deliberately described as a **two-body** spacecraft-dynamics
 project. It is not the separate three-body simulator referenced in an older
 resume.
+
+## Project boundary
+
+| Module | Reconstructed coursework | Executable entry points | Out of scope |
+| --- | --- | --- | --- |
+| Project 1 | Two-body conic propagation and numerical comparison | `propagate_two_body`, `run_conic_cases` | Third-body gravity, precision ephemerides, and production mission analysis |
+| Project 2 | Ground tracks and observer visibility | `ground_track_analysis`, `run_ground_track_example` | Project 1 propagation cases, geodetic-Earth fidelity, and operational tracking |
+
+The modules share repository-level testing only. Project 2 does not call Project
+1's propagator or reuse its scenarios, so their functionality and evidence stay
+separate.
 
 ## Validation
 
@@ -93,3 +106,11 @@ explicit cardinal-direction tests.
 See [docs/provenance.md](docs/provenance.md) and
 [docs/technical-notes.md](docs/technical-notes.md) for the evidence map,
 reconstruction decisions, and model limitations.
+
+## Maintenance and license
+
+The current `main` branch is the supported reconstruction. Continuous
+integration executes both independent test suites in GNU Octave, dependency
+updates are proposed automatically, and sensitive reports should follow
+[SECURITY.md](SECURITY.md). The modern implementation and preserved archival
+helper are released under the [MIT License](LICENSE).
